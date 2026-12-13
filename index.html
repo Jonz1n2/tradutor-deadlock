@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><title>BT1|boot</title><script>
+var NAMES=["Abrams", "Active Reload", "Aerial Supremacy", "Akimbo", "Alchemical Fire", "Ammo Scavenger", "Ancient Shield", "Apex Combat", "Apocalypse", "Apollo", "Arcane Surge", "Architect", "Arctic Blast", "Armor Piercer", "Assassin", "Baba", "Ballista", "Ballistic Enchantment", "Battle Vest", "Bebop", "Berserker", "Billy", "Blood Tribute", "Boho", "Bomber", "Boundless Spirit", "Bullet Armor", "Bullet Lifesteal", "Bullet Resilience", "Bullet Resist Shredder", "Burst Fire", "Cadence", "Calico", "Capacitor", "Celeste", "Celestial Blessing", "Cheat Death", "Clawdril", "Cloak of Opportunity", "Close Quarters", "Cold Front", "Cold Metal", "Colossus", "Compress Cooldown", "Conjure Missiles", "Counterspell", "Cowboy", "Crippling Headshot", "Crushing Fists", "Cultist Sacrifice", "Cursed Relic", "Deadman Danny", "Debuff Reducer", "Decay", "Demolitions Expert", "Disarming Hex", "Dispel Magic", "Divine Barrier", "Diviner's Kevlar", "Doorman", "Drifter", "Druid", "Duo", "Duration Extender", "Dynamo", "Echo Shard", "Electric Slippers", "Enchanter's Emblem", "Endless Magazine", "Enduring Speed", "Enduring Spirit", "Escalating Exposure", "Escalating Resilience", "Eternal Gift", "Ethereal Shift", "Explosive Demolition", "Express Shot", "Extended Magazine", "Extra Charge", "Extra Health", "Extra Regen", "Extra Spirit", "Extra Stamina", "Fathom", "Fleetfoot", "Focus Lens", "Fortitude", "Fortuna", "Frenzy", "Frostbite Charm", "Fury Trance", "Gadget Man", "Gadgeteer", "Generic Person", "Glass Cannon", "Glass Cannon v2", "Glider", "Golden Goose Egg", "Graf", "Graves", "Greater Expansion", "Grey Talon", "Grit", "Guardian Ward", "Gunner", "Gunslinger", "Haunting Scream", "Haunting Shot", "Haze", "Headhunter", "Headshot Booster", "Healbane", "Healing Booster", "Healing Nova", "Healing Rite", "Healing Tempo", "Heroic Aura", "Hex-Sealed Knuckles", "Hexafoil Ward", "High-Velocity Rounds", "Hijack", "Holliday", "Hollow Point", "Hungering Blade", "Hunter's Aura", "Improved Spirit", "Indomitable", "Infernus", "Infinite Rounds", "Infuser", "Inhibitor", "Intensifying Magazine", "Ivy", "Juggernaut", "Kali", "Kelvin", "Kinetic Dash", "Knockdown", "Lady Geist", "Lash", "Leech", "Lifestrike", "Lightning Scroll", "Long Range", "Lucky Shot", "Magic Carpet", "Majestic Leap", "Majestic Leap - Disabled", "McGinnis", "Mecha Guy", "Melee Charge", "Melee Lifesteal", "Mercurial Magnum", "Metal Skin", "Mina", "Mirage", "Mo & Krill", "Monster Rounds", "Mystic Burst", "Mystic Conduit", "Mystic Expansion", "Mystic Regeneration", "Mystic Reverb", "Mystic Shot", "Mystic Slow", "Mystic Vulnerability", "Mystical Piano", "Nullification Burst", "Nurse Harrow", "Omnicharge Signet", "Opening Rounds", "Opera", "Paige", "Paradox", "Patron's Healing", "Phalanx", "Phantom Strike", "Phoenix", "Plated Armor", "Pocket", "Point Blank", "Prism Blast", "Quicksilver Reload", "Radiant Regeneration", "Rapid Recharge", "Rapid Rounds", "Rat King", "Raven", "Reactive Barrier", "Rebirth", "Rebuttal", "Recharging Rush", "Refresher", "Rem", "Rescue Beam", "Restorative Locket", "Restorative Shot", "Return Fire", "Revenant", "Ricochet", "Runed Gauntlets", "Rusted Barrel", "Rutger", "Sapper", "Scourge", "Seraphim Wings", "Seven", "Shadow Step", "Shadow Strike", "Shadow Weave", "Sharpshooter", "Shield Guy", "Shiv", "Shrink Ray", "Silence Wave", "Silencer", "Silver", "Sinclair", "Siphon Bullets", "Sky Monk", "Skyrunner", "Slingshot", "Slowing Bullets", "Slowing Hex", "Solomon", "Soul Explosion", "Soul Rebirth", "Spade", "Spellbreaker", "Spellslinger", "Spirit Armor", "Spirit Burn", "Spirit Lifesteal", "Spirit Rend", "Spirit Resilience", "Spirit Sap", "Spirit Shielding", "Spirit Shredder", "Spirit Snatch", "Spirit Strike", "Spiritual Overflow", "Split Shot", "Sprint Boots", "Stalker", "Stamina Mastery", "Superior Cooldown", "Superior Duration", "Suppressor", "Surge of Power", "Swan", "Swift Striker", "Tankbuster", "TargetDummy", "Tempest", "Tesla Bullets", "Test Hero", "The Boss", "The Doorman", "Thumper", "Timeless Emblem", "Titanic Magazine", "Tokamak", "Torment Pulse", "Toughness", "Toxic Bullets", "Transcendent Cooldown", "Trapper", "Trophy Collector", "Unstable Concoction", "Unstoppable", "Vampire", "Vampiric Burst", "Vandal", "Veil Walker", "Venator", "Victor", "Vindicta", "Violet", "Viscous", "Vortex Web", "Vyper", "Warden", "Warp Stone", "Weakening Headshot", "Weapon Shielding", "Weighted Shots", "Witchmail", "Wraith", "Wrecker", "Yamato", "Zealot"], SLANG=["spike", "spikes", "lane", "lanes", "laning", "gank", "farm", "proc", "burst", "ult", "ulti", "DPS", "m1", "m2", "nuke", "snowball", "poke", "parry", "melee", "buff", "buffs", "debuff", "shred", "cooldown", "build", "builds", "creep", "creeps", "jungle", "camp", "camps", "stun", "slow", "push", "cc", "tank", "carry", "combo", "kite", "peel", "spam"];
+function esc(w){return w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+function rx(list,f){list.sort(function(a,b){return b.length-a.length});return new RegExp("(^|[^\\w-])("+list.map(esc).join("|")+")(?![\\w-])",f)}
+var RN=rx(NAMES,"g"), RS=rx(SLANG,"gi");
+function one(text,tl){
+  var kept=[];
+  function hold(m,a,w){kept.push(w);return a+"[#"+(kept.length-1)+"]"}
+  var safe=text.replace(RN,hold).replace(RS,hold);
+  return fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&dt=t&tl="+tl+"&q="+encodeURIComponent(safe))
+    .then(function(r){if(!r.ok)throw new Error("google "+r.status);return r.json()})
+    .then(function(j){return j[0].map(function(p){return p[0]}).join("")
+      .replace(/\[\s*#\s*(\d+)\s*\]/g,function(m,i){return kept[i]===undefined?m:kept[i]})
+      .replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,"-").replace(/…/g,"...").replace(/​/g,"").slice(0,2000)});
+}
+var cmd=JSON.parse(decodeURIComponent(location.hash.slice(1))), frame=0, queue=Promise.resolve(), lastError="";
+function send(obj){
+  var data=encodeURIComponent(JSON.stringify(obj)), size=3500, n=Math.ceil(data.length/size), f=frame++;
+  for(var i=0;i<n;i++)(function(i){queue=queue.then(function(){return new Promise(function(ok){
+    document.title="BT1|"+cmd.id+"|"+f+"|"+i+"/"+n+"|"+data.slice(i*size,(i+1)*size);setTimeout(ok,15)})})})(i);
+}
+function many(texts){
+  var out=[], at=0;
+  function worker(){if(at>=texts.length)return Promise.resolve();var t=texts[at++];
+    return one(t,cmd.tl).then(function(tr){out.push([t,tr])}).catch(function(e){lastError=String(e)}).then(worker)}
+  var w=[];for(var k=0;k<6;k++)w.push(worker());
+  return Promise.all(w).then(function(){return out});
+}
+function buildTexts(name){
+  return fetch("https://api.deadlock-api.com/v1/builds?only_latest=true&limit=5&search_name="+encodeURIComponent(name))
+    .then(function(r){return r.json()}).then(function(found){
+      for(var i=0;i<found.length;i++){var b=found[i].hero_build;if(b.name!==name)continue;
+        var d=b.details||{}, t=[b.description];
+        (d.mod_categories||[]).forEach(function(c){t.push(c.name,c.description);(c.mods||[]).forEach(function(m){t.push(m.annotation)})});
+        return t.filter(function(x){return x&&x.trim()&&x.charAt(0)!=="#"&&cmd.q.indexOf(x)<0}).slice(0,150)}
+      return []}).catch(function(){return []});
+}
+many(cmd.q).then(function(p){
+  send({pairs:p,done:!cmd.build,error:lastError});
+  if(cmd.build)return buildTexts(cmd.build).then(many).then(function(p2){send({pairs:p2,done:true,extra:true,error:lastError})});
+});
+</script>
