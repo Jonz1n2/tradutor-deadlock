@@ -2,17 +2,18 @@
 // Build Stealer: diz qual build cada jogador de uma partida usou (deadlock-api.com)
 var API="https://api.deadlock-api.com/v1/";
 var cmd=JSON.parse(decodeURIComponent(location.hash.slice(1)));
-function get(u){return fetch(API+u).then(function(r){if(!r.ok)throw new Error("servidor "+r.status);return r.json()})}
+function get(u,none){return fetch(API+u).then(function(r){if(r.status===404&&none)return none;if(!r.ok)throw new Error("servidor "+r.status);return r.json()})}
 function send(obj){
   var data=encodeURIComponent(JSON.stringify(obj)), size=3500, n=Math.ceil(data.length/size), i=0;
   (function next(){if(i>=n)return;document.title="BS1|"+cmd.id+"|"+i+"/"+n+"|"+data.slice(i*size,(i+1)*size);i++;setTimeout(next,15)})();
 }
 var m=Number(cmd.match);
 Promise.all([get("assets/heroes"),
-  get("matches/metadata?include_player_info=true&extra_player_columns=hero_build_id&limit=1&min_match_id="+m+"&max_match_id="+m)])
+  get("matches/metadata?include_player_info=true&extra_player_columns=hero_build_id&limit=1&min_match_id="+m+"&max_match_id="+m,[])])
 .then(function(r){
   var cls={};r[0].forEach(function(h){cls[h.id]=h.class_name});
   if(!r[1].length||r[1][0].match_id!==m)return send({players:[]});
+  if(!r[1][0].players.some(function(p){return p.hero_build_id}))return send({error:"Os IDs de build dessa partida ainda não chegaram na base (costuma levar algumas horas). Tente mais tarde, ou use o botão Criar guia."});
   return Promise.all(r[1][0].players.map(function(p){
     var out={hero:p.hero_id,cls:cls[p.hero_id],build:p.hero_build_id||0,name:"",pub:false};
     if(!out.build)return out;
